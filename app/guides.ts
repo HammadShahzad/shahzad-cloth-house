@@ -38,15 +38,15 @@ export type Guide = {
 export const GUIDES: Guide[] = [
   {
     slug: "how-much-cloth-for-shalwar-kameez",
-    metaTitle: "How Much Cloth for a Shalwar Kameez? Metres Guide",
+    metaTitle: "How Much Cloth for Shalwar Kameez? Meters for Men & Ladies",
     metaDescription:
-      "How many metres you need for a gents shalwar kameez, a ladies three-piece suit and children's suits, and what changes the length, from a Sialkot cloth house.",
+      "Gents shalwar kameez: 4 to 4.5 meters. Ladies and children's lengths, gaz to meters, and 1 suit kitne meter ka hota hai, answered by a Sialkot cloth shop.",
     h1: "How much cloth for a shalwar kameez?",
     lead: "Metres for men, ladies and children, and the things that change the length, from the counter where we cut it every day.",
     photo: "thaan-2",
     og: "gents-fabric",
     published: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2026-12-09",
     shop: { label: "Gents suiting & wash and wear", href: "/gents-fabric" },
     alsoOn: ["/ladies-fabric", "/uniform-fabric"],
     sections: [
@@ -128,13 +128,13 @@ export const GUIDES: Guide[] = [
     slug: "karandi-vs-khaddar",
     metaTitle: "Karandi vs Khaddar vs Wool Blend: Winter Suit Fabric",
     metaDescription:
-      "Karandi, khaddar or wool blend? How the three winter fabrics differ in warmth, feel and care, and which one suits daily wear or a wedding.",
+      "Karandi or khaddar (khadar)? How they differ in warmth, feel and care, how wool blend compares, and which suits daily wear, office or a winter wedding.",
     h1: "Karandi, khaddar or wool blend?",
     lead: "How the three winter fabrics differ in warmth, feel and care, and which one fits the suit you have in mind.",
     photo: "winter",
     og: "winter-collection",
     published: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2026-12-09",
     shop: { label: "Winter suiting & karandi", href: "/winter-collection" },
     sections: [
       {
@@ -306,7 +306,7 @@ export const GUIDES: Guide[] = [
     photo: "wash-and-wear",
     og: "gents-fabric",
     published: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2026-12-09",
     shop: { label: "Gents suiting & wash and wear", href: "/gents-fabric" },
     sections: [
       {
@@ -368,8 +368,8 @@ export const GUIDES: Guide[] = [
         a: "Usually very little. Hang it up straight after washing and most creases drop out. A quick press on low heat gives it a sharp finish.",
       },
       {
-        q: "Is wash and wear good for summer?",
-        a: "It works well on most days, but cotton and linen breathe better in the hottest weeks of summer.",
+        q: "Is wash and wear for summer or winter?",
+        a: "It is worn all year. In the hottest weeks cotton and linen breathe better, and in real cold karandi or khaddar is warmer.",
       },
       {
         q: "How do I stop wash and wear from shining?",
