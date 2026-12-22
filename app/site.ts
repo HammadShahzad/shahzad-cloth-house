@@ -1,6 +1,6 @@
 export const SITE_URL = "https://shahzadclothhouse.com";
 export const BUSINESS_NAME = "Shahzad Cloth House";
-export const HOME_TITLE = "Shahzad Cloth House Sialkot | Unstitched Fabric Online";
+export const HOME_TITLE = "Shahzad Cloth House | Fabric Store in Sialkot, Order Online";
 export const HOME_DESCRIPTION =
   "Lawn, wash & wear, karandi, wedding and uniform fabric from a Sialkot cloth house run since 1991. Cut to any length and delivered across Pakistan.";
 export const BUSINESS_NAME_URDU = "شہزاد کلاتھ ہاؤس";
@@ -8,7 +8,7 @@ export const TAGLINE_URDU = "ورائٹی کا اعلیٰ مرکز";
 
 export const FOUNDED = 1991;
 /** Date the page content last changed. Used for the sitemap's lastmod, so bump it when you edit copy. */
-export const CONTENT_UPDATED = "2026-11-03";
+export const CONTENT_UPDATED = "2026-12-22";
 export const YEARS = new Date().getFullYear() - FOUNDED;
 export const PROPRIETOR = "Shahzad Ahmad";
 
@@ -59,7 +59,7 @@ export const FAQS = [
   },
   {
     q: "What kind of fabric do you sell?",
-    a: "Unstitched fabric for ladies and gents: lawn, wash & wear, cotton and linen, silk and jacquard, bridal and groom fabric, winter suiting such as karandi and wool blends, and uniform fabric.",
+    a: "Unstitched fabric for ladies and gents: lawn, wash & wear, cotton and linen, latha and boski, raw silk, katan and jacquard, bridal and groom fabric, winter suiting such as karandi and wool blends, and uniform fabric.",
   },
   {
     q: "Is there a minimum length I have to buy?",
