@@ -46,7 +46,7 @@ export const GUIDES: Guide[] = [
     photo: "thaan-2",
     og: "gents-fabric",
     published: "2026-11-03",
-    updated: "2026-12-09",
+    updated: "2026-12-22",
     shop: { label: "Gents suiting & wash and wear", href: "/gents-fabric" },
     alsoOn: ["/ladies-fabric", "/uniform-fabric"],
     sections: [
@@ -113,6 +113,14 @@ export const GUIDES: Guide[] = [
       {
         q: "How many metres are in a ladies three-piece suit?",
         a: "Roughly 2.5 to 3 metres for the shirt, 2 to 2.5 metres for the trouser and about 2.5 metres for the dupatta, depending on the cut.",
+      },
+      {
+        q: "1 suit kitne meter ka hota hai?",
+        a: "Gents shalwar kameez ka ek suit aam taur par 4 se 4.5 meter ka hota hai. Ladies suit mein shirt 2.5 se 3 meter, trouser 2 se 2.5 meter aur dupatta lagbhag 2.5 meter. (A gents suit usually takes 4 to 4.5 metres.)",
+      },
+      {
+        q: "How many suits are in one thaan?",
+        a: "It depends on the length of the thaan, which differs from fabric to fabric. Divide the thaan's length by 4 to 4.5 metres for gents suits. Tell us how many suits you need and we will work out how many metres or thaans that is.",
       },
       {
         q: "Can I buy less than a full suit?",
