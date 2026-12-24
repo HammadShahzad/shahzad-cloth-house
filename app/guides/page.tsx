@@ -7,6 +7,7 @@ import { PHOTOS } from "../photos";
 import { JsonLd, pageJsonLd, pageMetadata } from "../seo";
 import { Arrow } from "../components/ui";
 import { YEARS } from "../site";
+import "../fonts";
 
 const TITLE = "Fabric Guides from Sialkot | Shahzad Cloth House";
 const DESCRIPTION =

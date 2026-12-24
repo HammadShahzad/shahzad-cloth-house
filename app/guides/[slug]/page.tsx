@@ -8,6 +8,7 @@ import { OrderSteps } from "../../components/order";
 import { PHOTOS } from "../../photos";
 import { JsonLd, pageJsonLd, pageMetadata } from "../../seo";
 import { Arrow, CallButton, FaqList, RichText, SectionHead, WhatsAppButton } from "../../components/ui";
+import "../../fonts";
 
 type Props = { params: Promise<{ slug: string }> };
 

@@ -8,6 +8,7 @@ import { Arrow, CallButton, FaqList, SectionHead, WhatsAppButton } from "../comp
 import { PHOTOS } from "../photos";
 import { JsonLd, pageJsonLd, pageMetadata } from "../seo";
 import { ADDRESS, FOUNDED, PHONE_DISPLAY } from "../site";
+import "../fonts";
 
 const TITLE = "Unstitched Fabric Online in Pakistan | Shahzad Cloth House";
 const DESCRIPTION =

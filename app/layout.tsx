@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { CATEGORIES } from "./categories";
@@ -22,30 +21,6 @@ import {
   SITE_URL,
   TIKTOK_URL,
 } from "./site";
-
-// Headings use Cormorant at one weight, upright and italic. Two files instead of a whole family.
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant",
-  display: "swap",
-  weight: "600",
-  style: "normal",
-});
-
-const cormorantItalic = Cormorant_Garamond({
-  subsets: ["latin"],
-  variable: "--font-cormorant-italic",
-  display: "swap",
-  weight: "500",
-  style: "italic",
-  preload: false,
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-manrope",
-  display: "swap",
-});
 
 // Only the Urdu words the site shows. Rebuild with scripts/subset-urdu.py after changing Urdu text.
 const nastaliq = localFont({
@@ -194,7 +169,7 @@ export default function RootLayout({
   return (
     <html
       lang="en-PK"
-      className={`${cormorant.variable} ${cormorantItalic.variable} ${manrope.variable} ${nastaliq.variable}`}
+      className={nastaliq.variable}
       suppressHydrationWarning
     >
       <body suppressHydrationWarning>

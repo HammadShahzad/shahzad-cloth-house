@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteFooter, SiteHeader } from "../components/chrome";
 import { ADDRESS, BUSINESS_NAME, PHONE_DISPLAY } from "../site";
+import "../fonts";
 
 export const metadata: Metadata = {
   title: { absolute: `Privacy policy | ${BUSINESS_NAME}` },

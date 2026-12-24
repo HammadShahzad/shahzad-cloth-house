@@ -1,53 +1,20 @@
 import Image from "next/image";
 import Link from "next/link";
+import { Ysabeau } from "next/font/google";
+import "./home.css";
 import { CATEGORIES } from "./categories";
-import { PHOTOS, SHOP_GALLERY } from "./photos";
-import { PhotoGrid } from "./components/gallery";
-import { SiteFooter, SiteHeader } from "./components/chrome";
-import { OrderSteps } from "./components/order";
+import { PHOTOS, type PhotoKey } from "./photos";
+import { LengthPicker } from "./components/length-picker";
+import { Call, SkyFooter, SkyHeader, Whats } from "./components/sky-chrome";
+import { FacebookGlyph, GoogleLogo, InstagramGlyph, RichText, TikTokGlyph } from "./components/ui";
 import { JsonLd, pageJsonLd, pageMetadata } from "./seo";
+import { Sky } from "./sky/sky";
 import {
-  Arrow,
-  BadgeGlyph,
-  CallButton,
-  ChatGlyph,
-  ClockGlyph,
-  FacebookGlyph,
-  FaqList,
-  GoogleLogo,
-  InfoRow,
-  InstagramGlyph,
-  PhoneGlyph,
-  PinGlyph,
-  RichText,
-  ScissorsGlyph,
-  SectionHead,
-  StarGlyph,
-  TikTokGlyph,
-  TruckGlyph,
-  WhatsAppButton,
-} from "./components/ui";
-import {
-  ADDRESS,
-  BUSINESS_NAME_URDU,
-  FACEBOOK_HANDLE,
-  FACEBOOK_URL,
-  FAQS,
-  FOUNDED,
-  HOME_DESCRIPTION,
-  HOME_TITLE,
-  HOURS,
-  INSTAGRAM_HANDLE,
-  INSTAGRAM_URL,
-  MAPS_URL,
-  PHONE_DISPLAY,
-  PHONE_TEL,
-  PROPRIETOR,
-  TAGLINE_URDU,
-  TIKTOK_HANDLE,
-  TIKTOK_URL,
-  YEARS,
+  ADDRESS, FACEBOOK_HANDLE, FACEBOOK_URL, FAQS, FOUNDED, HOME_DESCRIPTION, HOME_TITLE, HOURS, INSTAGRAM_HANDLE, INSTAGRAM_URL, MAPS_URL,
+  PHONE_DISPLAY, PHONE_TEL, PROPRIETOR, TIKTOK_HANDLE, TIKTOK_URL, WHATSAPP_URL, YEARS, whatsappUrl,
 } from "./site";
+
+const ysabeau = Ysabeau({ subsets: ["latin"], variable: "--font-ysabeau", display: "swap" });
 
 export const metadata = pageMetadata({
   title: HOME_TITLE,
@@ -58,9 +25,21 @@ export const metadata = pageMetadata({
 });
 
 const COUNT_WORDS: Record<number, string> = { 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten", 11: "Eleven", 12: "Twelve" };
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+const out = { target: "_blank", rel: "noopener noreferrer" } as const;
 
-/** On a two-column phone grid, an odd last card spans both columns so it isn't left on its own. */
-const lastOdd = (i: number, n: number) => n % 2 === 1 && i === n - 1;
+/** The cloth hung on the line for each collection, photographed in the shop and flattened by scripts/make-cloth.py. */
+const CLOTH: Record<string, { file: string; alt: string }> = {
+  "ladies-fabric": { file: "red", alt: "Red ladies suit piece with an embroidered neckline" },
+  "gents-fabric": { file: "plain-grey", alt: "Grey gents suiting" },
+  lawn: { file: "yellow", alt: "Yellow suit piece with embroidered flowers and borders" },
+  "winter-collection": { file: "velvet", alt: "Dark velvet with silver embroidery" },
+  "wedding-fabric": { file: "green", alt: "Green festive suit piece with white embroidery" },
+  "uniform-fabric": { file: "plain-blue", alt: "Plain sky blue uniform cloth" },
+  boski: { file: "plain-cream", alt: "Cream cloth" },
+  latha: { file: "plain-white", alt: "White cotton cloth" },
+  "raw-silk": { file: "jacquard", alt: "Purple jacquard with a woven gold pattern" },
+};
 
 const SEASONS = [
   { k: "Summer", v: "Lawn, cotton, linen and wash & wear", href: "/lawn" },
@@ -70,130 +49,101 @@ const SEASONS = [
   { k: "Bulk", v: "School, office and hospital uniform fabric", href: "/uniform-fabric" },
 ];
 
+/** Photo, and how fast it drifts against the page: larger is closer to the reader. */
+const WALL: { k: PhotoKey; drift: number }[] = [
+  { k: "thaan", drift: 40 }, { k: "velvet", drift: 110 }, { k: "ladies", drift: 60 }, { k: "suiting-close", drift: 130 },
+  { k: "wedding-hero", drift: 30 }, { k: "gents-counter", drift: 90 }, { k: "lawn-wall", drift: 120 }, { k: "packing-urdu", drift: 50 },
+];
+
+const STEPS = [
+  { t: "Send us what you need", d: "On WhatsApp, tell us the fabric, colour and length, or send a photo of what you have in mind." },
+  { t: "We confirm price and delivery", d: "We check the shelves, send you photos, and agree the price and delivery with you before anything is cut." },
+  { t: "Cut, packed and delivered", d: "We cut your fabric to length and send it anywhere in Pakistan, or keep it ready for you to collect in Sialkot." },
+];
+
+/** Real longitudes and latitudes, so the threads run in the true directions. `end` puts the label on the left. */
+const CITIES: { n: string; lng: number; lat: number; end?: boolean; up?: boolean }[] = [
+  { n: "Karachi", lng: 67.01, lat: 24.86 }, { n: "Hyderabad", lng: 68.37, lat: 25.39 }, { n: "Sukkur", lng: 68.86, lat: 27.7, end: true },
+  { n: "Quetta", lng: 66.99, lat: 30.18, up: true }, { n: "Multan", lng: 71.47, lat: 30.16, end: true }, { n: "Faisalabad", lng: 73.08, lat: 31.42, end: true },
+  { n: "Lahore", lng: 74.34, lat: 31.55 }, { n: "Islamabad", lng: 73.05, lat: 33.68 }, { n: "Peshawar", lng: 71.52, lat: 34.02, end: true },
+];
+const at = (lng: number, lat: number) => [Math.round((lng - 66.4) * 86.6), Math.round((34.7 - lat) * 100)] as const;
+const HOME_AT = at(74.53, 32.49);
+const thread = (lng: number, lat: number) => {
+  const [x, y] = at(lng, lat), [hx, hy] = HOME_AT, sag = 40 + Math.hypot(x - hx, y - hy) * 0.16;
+  return `M${hx} ${hy}Q${Math.round((x + hx) / 2)} ${Math.round((y + hy) / 2 + sag)} ${x} ${y}`;
+};
+
+const PROMISES = [
+  { t: "Hand-picked at the mill", d: "We source directly, bolt by bolt. Machines don't know a bad weave. We do, and we send it back." },
+  { t: "One fair price, stated", d: "No inflated tags to discount from. The price we quote on WhatsApp is the price you pay." },
+  { t: "A promise behind every cut", d: `If it doesn't hold its colour, its hand, or its word, bring it back. That's been the promise since ${FOUNDED}.` },
+];
+
+/** Where each embroidered flower sits on the velvet suit: centre and radius, in the 560 by 920 photo. They start out as stars. */
+const MOTIFS = [
+  [128, 128, 36], [362, 133, 43], [118, 238, 29], [342, 245, 34], [442, 368, 24], [118, 450, 25], [327, 468, 33], [434, 458, 38], [118, 533, 40], [212, 560, 31], [323, 563, 44], [432, 550, 32],
+  [108, 627, 31], [207, 655, 42], [320, 665, 33], [434, 655, 42], [107, 722, 41], [207, 752, 32], [320, 765, 43], [425, 760, 31], [108, 808, 29], [202, 840, 40], [307, 854, 31], [417, 850, 38],
+].map(([x, y, rad], i) => {
+  const r = (n: number) => { const s = Math.sin((i + 1) * n) * 43758.5453; return s - Math.floor(s); };
+  return { x, y, rad, dx: Math.round(r(12.9) * 88 - 18), dy: Math.round((r(78.2) - 0.5) * 84 + (460 - y) / 14), s: 0.07 + r(4.7) * 0.13, r: Math.round((r(9.1) - 0.5) * 320) };
+});
+
 export default function Home() {
   return (
-    <>
-      <SiteHeader current="/" />
+    <div className={`sky ${ysabeau.variable}`}>
+      <Sky />
+      {/* Without JavaScript the header can't change colour over the night, so it stays at the top of the page. */}
+      <noscript><style>{".bar{position:absolute}"}</style></noscript>
+      <SkyHeader current="/" />
 
       <main id="main">
-        {/* HERO */}
-        <section aria-labelledby="hero-title" className="relative overflow-hidden">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10 pt-10 pb-16 md:pt-16 lg:pt-20 lg:pb-24 grid gap-12 lg:grid-cols-12 lg:gap-10 lg:items-center">
-            <div className="lg:col-span-6">
-              <p className="eyebrow text-gold-text flex items-center gap-3">
-                <span className="diamond" aria-hidden />
-                Est. {FOUNDED} · {ADDRESS.street}
-              </p>
-              <h1 id="hero-title" className="mt-5">
-                <span className="block text-[15px] md:text-[16px] font-bold tracking-[0.06em] text-navy">
-                  Shahzad Cloth House, {ADDRESS.city}
-                </span>
-                <span className="display block mt-3 text-[50px] sm:text-[64px] lg:text-[76px] leading-[0.98] text-navy-deep">
-                  Unstitched fabric, <span className="display-italic text-gold-text">cut to your length.</span>
-                </span>
+        {/* 10 am. The camera starts below the clouds, then flies through them. */}
+        <section aria-labelledby="hero-title" className="hero" data-scene="hero" data-day="0" data-clouds="1">
+          <div className="stage">
+            <div className="puffs" aria-hidden><i className="puff p1" /><i className="puff p2" /><i className="puff p3" /></div>
+            <div className="wrap hero-a">
+              <h1 id="hero-title">
+                <span className="hero-name">Shahzad Cloth House, {ADDRESS.city}</span>
+                <span className="d1">Unstitched fabric, cut to your length.</span>
               </h1>
-              <p className="mt-6 text-[17px] md:text-[18px] leading-[1.7] text-ink/80 max-w-[540px]">
-                Lawn, wash &amp; wear, karandi, silk, wedding and uniform fabric for ladies and gents. Chosen bolt by bolt
-                since {FOUNDED}, ordered on WhatsApp and delivered across Pakistan.
+              <p className="lead">
+                Lawn, wash &amp; wear, karandi, silk, wedding and uniform fabric for ladies and gents. Chosen bolt by bolt since {FOUNDED},
+                ordered on WhatsApp and delivered across Pakistan.
               </p>
-              <div className="mt-8 grid sm:flex sm:flex-wrap items-center gap-3">
-                <WhatsAppButton />
-                <CallButton />
-              </div>
-              <p lang="ur" dir="rtl" className="urdu mt-7 text-[22px] md:text-[24px] text-navy text-left">
-                {BUSINESS_NAME_URDU} <span className="text-gold-text text-[0.8em]">· {TAGLINE_URDU}</span>
-              </p>
+              <div className="acts"><Whats /><Call /></div>
             </div>
-
-            <div className="lg:col-span-6">
-              <div className="relative mx-auto max-w-[560px] aspect-[6/6.4]">
-                <div className="frame absolute right-0 top-0 w-[78%] h-[86%]">
-                  <div className="relative h-full overflow-hidden rounded-md bg-navy/10">
-                    <Image
-                      src={PHOTOS["suiting-close"].src}
-                      alt={PHOTOS["suiting-close"].alt}
-                      fill
-                      preload
-                      fetchPriority="high"
-                      sizes="(min-width: 1024px) 440px, 72vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-                <div className="absolute left-0 bottom-0 w-[44%] h-[50%] rounded-md overflow-hidden border-[6px] border-ivory bg-navy/10 shadow-[0_24px_50px_-24px_rgba(7,15,43,0.5)]">
-                  <Image
-                    src={PHOTOS.velvet.src}
-                    alt={PHOTOS.velvet.alt}
-                    fill
-                    sizes="(min-width: 1024px) 250px, 42vw"
-                    className="object-cover"
-                  />
-                </div>
-                <div className="absolute left-[4%] top-[10%] bg-navy-deep text-cream rounded-md px-4 py-3 md:px-5 md:py-4 shadow-[0_20px_40px_-20px_rgba(7,15,43,0.6)]">
-                  <div className="display text-[34px] md:text-[42px] leading-none text-gold-light">{YEARS}+</div>
-                  <div className="mt-1 text-[10px] md:text-[11px] font-bold tracking-[0.2em] uppercase text-cream/80">years in Sialkot</div>
-                </div>
-              </div>
+            <div className="wrap hero-b">
+              <p className="d1">Same family, same counter, since {FOUNDED}.</p>
+              <ul>
+                <li><b>Cut to any length</b>No minimum length</li>
+                <li><b>Price on WhatsApp</b>Confirmed before we cut</li>
+                <li><b>Delivered across Pakistan</b>Or collect in Sialkot</li>
+              </ul>
             </div>
           </div>
         </section>
 
-        {/* TRUST STRIP */}
-        <section aria-label="Why shop with us" className="border-y border-navy/10 bg-white">
-          <ul className="mx-auto max-w-[1240px] px-5 md:px-10 py-7 grid grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-6">
-            <Trust icon={<BadgeGlyph className="h-6 w-6" />} t={`Family-run since ${FOUNDED}`} d="Same counter, same family" />
-            <Trust icon={<ScissorsGlyph className="h-6 w-6" />} t="Cut to any length" d="No minimum length" />
-            <Trust icon={<ChatGlyph className="h-6 w-6" />} t="Price on WhatsApp" d="Confirmed before we cut" />
-            <Trust icon={<TruckGlyph className="h-6 w-6" />} t="Delivered across Pakistan" d="Or collect in Sialkot" />
-          </ul>
-        </section>
-
-        {/* SHOP BY FABRIC */}
-        <section id="collections" aria-labelledby="collections-title" className="py-20 md:py-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10">
-            <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
-              <SectionHead
-                eyebrow="Shop by Fabric"
-                id="collections-title"
-                title={<>{COUNT_WORDS[CATEGORIES.length] ?? CATEGORIES.length} collections, <span className="display-italic text-gold-text">one counter</span></>}
-                intro="Every bolt is sourced from the mills and cut to the length you need. Pick a collection to see what we keep in stock."
-              />
-              <Link href="/order-online" className="group shrink-0 inline-flex items-center gap-2 text-[15px] font-bold text-navy hover:text-gold-text transition-colors">
-                How ordering online works <Arrow />
-              </Link>
+        {/* Late morning: real cloth from the shop, pegged on a line in the wind. */}
+        <section id="collections" aria-labelledby="collections-title" className="line" data-scene="line" data-day="0.16" data-clouds="0.62">
+          <div className="stage line-stage">
+            <div className="wrap line-head">
+              <h2 id="collections-title" className="d2">{COUNT_WORDS[CATEGORIES.length] ?? CATEGORIES.length} collections, one counter</h2>
+              <p>
+                Every bolt is sourced from the mills and cut to the length you need. Pick a collection to see what we keep in stock, or read{" "}
+                <Link href="/order-online">how ordering online works</Link>.
+              </p>
             </div>
-
-            <ul className="mt-12 grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-5">
-              {CATEGORIES.map((c, i) => (
-                <li key={c.slug} className={lastOdd(i, CATEGORIES.length) ? "col-span-2 lg:col-span-1" : undefined}>
-                  <Link
-                    href={`/${c.slug}`}
-                    className={`group zoom relative block ${lastOdd(i, CATEGORIES.length) ? "aspect-[16/10] lg:aspect-[4/5]" : "aspect-[4/5]"} overflow-hidden rounded-md bg-navy`}
-                  >
-                    <Image
-                      src={PHOTOS[c.photo].src}
-                      alt={PHOTOS[c.photo].alt}
-                      fill
-                      sizes="(min-width: 1240px) 380px, (min-width: 1024px) 31vw, 46vw"
-                      className="object-cover"
-                      style={{ objectPosition: PHOTOS[c.photo].pos }}
-                    />
-                    <div className="absolute inset-0 shade-bottom" aria-hidden />
-                    <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6 text-cream">
-                      <div className="flex items-end justify-between gap-3">
-                        <p className="hidden sm:block text-[11px] font-bold tracking-[0.2em] uppercase text-gold-light">{c.season}</p>
-                        <span lang="ur" dir="rtl" className="urdu hidden sm:block text-[18px] leading-none text-cream/85">{c.urdu}</span>
-                      </div>
-                      <h3 className="display sm:mt-2 text-[20px] sm:text-[30px] leading-[1.08]">
-                        {c.h1.charAt(0).toUpperCase() + c.h1.slice(1)}
-                      </h3>
-                      <p className="hidden sm:block mt-2 text-[13px] text-cream/80 truncate">
-                        {c.fabrics.slice(0, 3).map((f) => f.name).join(" · ")}
-                      </p>
-                      <span className="mt-2 sm:mt-4 inline-flex items-center gap-2 text-[13px] sm:text-[14px] font-bold text-gold-light sm:border-b sm:border-gold-light/60 sm:pb-0.5">
-                        <span className="hidden sm:inline">See the collection</span> <Arrow />
-                      </span>
-                    </div>
+            <div className="line-rope" aria-hidden />
+            <ul className="line-track">
+              {CATEGORIES.map((c) => (
+                <li key={c.slug}>
+                  <Link href={`/${c.slug}`}>
+                    <span className="line-cloth">
+                      <Image src={`/photos/cloth/${CLOTH[c.slug]?.file ?? "plain-white"}.jpg`} alt={CLOTH[c.slug]?.alt ?? ""} width={560} height={700} sizes="(min-width: 900px) 360px, 62vw" />
+                    </span>
+                    <h3>{cap(c.h1)}</h3>
+                    <span className="line-sub">{c.fabrics.slice(0, 3).map((f) => f.name).join(", ")}</span>
                   </Link>
                 </li>
               ))}
@@ -201,279 +151,182 @@ export default function Home() {
           </div>
         </section>
 
-        {/* STORY */}
-        <section id="story" aria-labelledby="story-title" className="bg-white border-y border-navy/10 py-20 md:py-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10 grid lg:grid-cols-12 gap-14 lg:gap-16 items-center">
-            <figure className="lg:col-span-5 mx-auto w-full max-w-[420px]">
-              <div className="frame">
-                <div className="relative overflow-hidden rounded-md aspect-[4/5] bg-navy/10">
-                  <Image
-                    src="/father.jpg"
-                    alt={`${PROPRIETOR}, proprietor of Shahzad Cloth House, at the shop counter in ${ADDRESS.city}`}
-                    fill
-                    sizes="(min-width: 1024px) 420px, 90vw"
-                    className="object-cover"
-                  />
-                </div>
-              </div>
-              <figcaption className="mt-7">
-                <span className="display block text-[24px] text-navy-deep">{PROPRIETOR}</span>
-                <span className="block mt-1 text-[11px] font-bold tracking-[0.24em] uppercase text-ink/65">Proprietor · since {FOUNDED}</span>
-              </figcaption>
+        {/* Noon: a thaan rolls out to the length you pick. */}
+        <section id="length" aria-labelledby="length-title" className="measure" data-scene="measure" data-day="0.36" data-clouds="0.45">
+          <div className="stage bolt-stage">
+            <div className="wrap">
+              <h2 id="length-title" className="d2">How much cloth do you need?</h2>
+              <LengthPicker wa={whatsappUrl()}>
+                <Link href="/guides/how-much-cloth-for-shalwar-kameez">What changes the length</Link>
+              </LengthPicker>
+            </div>
+          </div>
+        </section>
+
+        {/* Golden hour */}
+        <section id="story" aria-labelledby="story-title" className="story" data-scene="story" data-day="0.5" data-clouds="0.3">
+          <div className="wrap">
+            <figure>
+              <Image src="/father.jpg" alt={`${PROPRIETOR}, proprietor of Shahzad Cloth House, at the shop counter in ${ADDRESS.city}`} width={1080} height={1080} sizes="(min-width: 1000px) 460px, 86vw" />
+              <figcaption><b>{PROPRIETOR}</b>Proprietor since {FOUNDED}</figcaption>
             </figure>
-
-            <div className="lg:col-span-7">
-              <SectionHead
-                eyebrow="Our Story"
-                id="story-title"
-                title={<>{YEARS} years of cloth, <span className="display-italic text-gold-text">kept honestly.</span></>}
-              />
-              <div className="mt-7 space-y-5 text-[17px] leading-[1.8] text-ink/80 max-w-[620px]">
-                <p>
-                  Shahzad Cloth House opened its shutters in {FOUNDED}: a narrow door on a narrow lane at{" "}
-                  {ADDRESS.street}, {ADDRESS.city}. My father, <strong className="text-navy-deep">{PROPRIETOR}</strong>,
-                  measured his first thaan that summer. {YEARS} years on, the measuring tape is the same, the eye is
-                  sharper, and the faces at the counter (aunts, nieces, grandsons) keep returning.
-                </p>
-                <p>
-                  We buy direct, we keep lean, and we refuse what we wouldn&apos;t hand to family. If a bolt has a slub we
-                  don&apos;t like, it goes back. If a print misregisters by a hair, it goes back.
-                </p>
-              </div>
-              <blockquote className="mt-9 border-l-2 border-gold pl-6 max-w-[620px]">
-                <p className="display-italic text-[28px] md:text-[34px] leading-[1.2] text-navy">
-                  &ldquo;The cloth that stays on our shelves has earned the shelf.&rdquo;
-                </p>
-              </blockquote>
+            <div>
+              <h2 id="story-title" className="d2">{YEARS} years of cloth, kept honestly</h2>
+              <p>
+                Shahzad Cloth House opened its shutters in {FOUNDED}: a narrow door on a narrow lane at {ADDRESS.street}, {ADDRESS.city}. My
+                father, <strong>{PROPRIETOR}</strong>, measured his first thaan that summer. {YEARS} years on, the measuring tape is the same, the
+                eye is sharper, and the faces at the counter (aunts, nieces, grandsons) keep returning.
+              </p>
+              <p>
+                We buy direct, we keep lean, and we refuse what we wouldn&apos;t hand to family. If a bolt has a slub we don&apos;t like, it goes
+                back. If a print misregisters by a hair, it goes back.
+              </p>
+              <blockquote>The cloth that stays on our shelves has earned the shelf.</blockquote>
             </div>
           </div>
         </section>
 
-        {/* WHAT WE SELL (plain-language guide, with links to every collection) */}
-        <section aria-labelledby="guide-title" className="py-20 md:py-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10 grid lg:grid-cols-12 gap-12">
-            <div className="lg:col-span-6">
-              <SectionHead
-                eyebrow="The Cloth House"
-                id="guide-title"
-                title={<>Fabric for <span className="display-italic text-gold-text">every season</span></>}
-              />
-              <div className="prose-shop mt-7 text-[17px] leading-[1.8] text-ink/80">
-                <p>
-                  <RichText text={`Shahzad Cloth House is a family cloth shop at ${ADDRESS.street}, ${ADDRESS.city}. We sell unstitched fabric for [ladies](/ladies-fabric) and [gents](/gents-fabric): printed and embroidered [lawn](/lawn) for summer, wash & wear and cotton for every day, [karandi and winter suiting](/winter-collection) for the cold months, and [bridal and groom fabric](/wedding-fabric) for weddings.`} />
-                </p>
-                <p>
-                  <RichText text={`Customers outside Sialkot [order online](/order-online) on WhatsApp. Tell us the fabric, colour and length, we send photos and confirm the price, and we deliver anywhere in Pakistan. Schools and offices order [uniform fabric](/uniform-fabric) in bulk the same way.`} />
-                </p>
-              </div>
+        <section id="inside" aria-labelledby="inside-title" className="wall" data-day="0.55" data-clouds="0.4">
+          <div className="wrap">
+            <div className="wall-head">
+              <h2 id="inside-title" className="d2">A look around the shop</h2>
+              <p>Real photos from our counter at {ADDRESS.street}, {ADDRESS.city}. What you see here is what we keep on the shelves.</p>
             </div>
-            <dl className="lg:col-span-6 lg:pt-16 divide-y divide-navy/12 border-y border-navy/12">
-              {SEASONS.map((s) => (
-                <div key={s.k} className="py-5 grid grid-cols-[120px_1fr_auto] sm:grid-cols-[150px_1fr_auto] gap-4 items-center">
-                  <dt className="eyebrow text-gold-text">{s.k}</dt>
-                  <dd className="text-[16px] font-semibold text-navy-deep">{s.v}</dd>
-                  <dd>
-                    <Link href={s.href} className="group grid place-items-center h-10 w-10 rounded-full border border-navy/20 text-navy hover:bg-navy hover:text-cream transition-colors">
-                      <Arrow />
-                      <span className="sr-only">See {s.v}</span>
-                    </Link>
-                  </dd>
-                </div>
+            <ul>
+              {WALL.map(({ k, drift }) => (
+                <li key={k} style={{ "--drift": `${drift}px` } as React.CSSProperties}>
+                  <figure>
+                    <Image src={PHOTOS[k].src} alt={PHOTOS[k].alt} fill sizes="(min-width: 1480px) 760px, (min-width: 900px) 50vw, 92vw" style={PHOTOS[k].pos ? { objectPosition: PHOTOS[k].pos } : undefined} />
+                  </figure>
+                  <p>{PHOTOS[k].caption}</p>
+                </li>
               ))}
-            </dl>
+            </ul>
           </div>
         </section>
 
-        <OrderSteps />
-
-        {/* INSIDE THE SHOP */}
-        <section id="inside" aria-labelledby="inside-title" className="py-20 md:py-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10">
-            <SectionHead
-              eyebrow="Inside the Shop"
-              id="inside-title"
-              title={<>A look around <span className="display-italic text-gold-text">the shop</span></>}
-              intro={`Real photos from our counter at ${ADDRESS.street}, ${ADDRESS.city}. What you see here is what we keep on the shelves.`}
-            />
-            <PhotoGrid photos={SHOP_GALLERY} />
-          </div>
-        </section>
-
-        {/* PROMISES */}
-        <section aria-labelledby="promise-title" className="bg-navy-deep text-cream py-20 md:py-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10">
-            <SectionHead
-              dark
-              eyebrow="The Standard"
-              id="promise-title"
-              title={<>What a <span className="display-italic text-gold-light">good thaan</span> feels like</>}
-              intro={`Three principles we refuse to bend on. They're why the shop is still here ${YEARS} years later.`}
-            />
-            <div className="mt-14 grid gap-10 md:gap-8 md:grid-cols-3">
-              {[
-                { n: "01", t: "Hand-picked at the mill", d: "We source directly, bolt by bolt. Machines don't know a bad weave. We do, and we send it back." },
-                { n: "02", t: "One fair price, stated", d: "No inflated tags to discount from. The price we quote on WhatsApp is the price you pay." },
-                { n: "03", t: "A promise behind every cut", d: `If it doesn't hold its colour, its hand, or its word, bring it back. That's been the promise since ${FOUNDED}.` },
-              ].map((v) => (
-                <article key={v.n} className="border-t border-gold/50 pt-6">
-                  <div className="display text-[40px] leading-none text-gold">{v.n}</div>
-                  <h3 className="display mt-4 text-[28px] text-cream">{v.t}</h3>
-                  <p className="mt-3 text-[15px] leading-[1.75] text-cream/80">{v.d}</p>
-                </article>
-              ))}
+        <section aria-labelledby="guide-title" className="seasons" data-day="0.59" data-clouds="0.16">
+          <div className="wrap">
+            <div>
+              <h2 id="guide-title" className="d2">Fabric for every season</h2>
+              <p><RichText text={`Shahzad Cloth House is a family cloth shop at ${ADDRESS.street}, ${ADDRESS.city}. We sell unstitched fabric for [ladies](/ladies-fabric) and [gents](/gents-fabric): printed and embroidered [lawn](/lawn) for summer, wash & wear and cotton for every day, [karandi and winter suiting](/winter-collection) for the cold months, and [bridal and groom fabric](/wedding-fabric) for weddings.`} /></p>
+              <p><RichText text={`Customers outside Sialkot [order online](/order-online) on WhatsApp. Tell us the fabric, colour and length, we send photos and confirm the price, and we deliver anywhere in Pakistan. Schools and offices order [uniform fabric](/uniform-fabric) in bulk the same way.`} /></p>
             </div>
+            <ul>
+              {SEASONS.map((s) => <li key={s.k}><Link href={s.href}><b>{s.k}</b><span>{s.v}</span></Link></li>)}
+            </ul>
           </div>
         </section>
 
-        {/* REVIEWS + SOCIAL */}
-        <section id="reviews" aria-labelledby="reviews-title" className="py-20 md:py-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10 grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-7 rounded-lg bg-white border border-navy/10 p-8 md:p-12">
-              <GoogleLogo className="h-7" />
-              <h2 id="reviews-title" className="display mt-6 text-[38px] md:text-[48px] leading-[1.05] text-navy-deep">
-                What our <span className="display-italic text-gold-text">customers</span> say
-              </h2>
-              <div className="mt-4 flex gap-1 text-gold" aria-hidden>
-                {[0, 1, 2, 3, 4].map((i) => (
-                  <StarGlyph key={i} className="h-5 w-5" />
+        {/* The sun goes down */}
+        <div className="dusk" data-day="0.635" data-clouds="1" aria-hidden><i className="puff p4" /><i className="puff p5" /></div>
+
+        <section aria-labelledby="order-title" className="send night" data-day="0.81" data-clouds="0.14">
+          <div className="wrap">
+            <div>
+              <h2 id="order-title" className="d2">Delivered across Pakistan</h2>
+              <p className="lead">You don&apos;t have to be in Sialkot to shop with us. Three steps, all on WhatsApp.</p>
+              <ol>{STEPS.map((s) => <li key={s.t}><h3>{s.t}</h3><p>{s.d}</p></li>)}</ol>
+              <Whats href={whatsappUrl("ordering fabric for delivery.")} label="Start an order on WhatsApp" />
+            </div>
+            <svg viewBox="-60 -20 900 1050" role="img" aria-label={`Threads running from Sialkot to ${CITIES.map((c) => c.n).join(", ")}`}>
+              {CITIES.map((c, i) => {
+                const [x, y] = at(c.lng, c.lat), d = thread(c.lng, c.lat);
+                return (
+                  <g key={c.n} style={{ "--i": i } as React.CSSProperties}>
+                    <path d={d} pathLength={1} className="th" />
+                    <path d={d} pathLength={1} className="glint" />
+                    <g className="city"><circle cx={x} cy={y} r="6" /><text x={c.up ? x : c.end ? x - 16 : x + 16} y={c.up ? y - 20 : y + 9} textAnchor={c.up ? "middle" : c.end ? "end" : "start"}>{c.n}</text></g>
+                  </g>
+                );
+              })}
+              <circle cx={HOME_AT[0]} cy={HOME_AT[1]} r="11" className="from" />
+              <text x={HOME_AT[0] + 24} y={HOME_AT[1] + 6} className="from-t">Sialkot</text>
+            </svg>
+          </div>
+        </section>
+
+        {/* Night: the stars come down and turn out to be embroidery. */}
+        <section aria-labelledby="promise-title" className="velvet night" data-day="0.89" data-clouds="0">
+          <div className="stage">
+            <div className="wrap">
+              <div className="suit" aria-hidden>
+                <Image src="/photos/cloth/velvet-suit.webp" alt="" width={560} height={920} sizes="(min-width: 900px) 480px, 60vw" className="suit-cloth" />
+                <div className="suit-thread" />
+                {MOTIFS.map((m) => (
+                  <i key={`${m.x}-${m.y}`} style={{ "--x": m.x, "--y": m.y, "--q": `${m.rad}`, "--dx": m.dx, "--dy": m.dy, "--s": m.s.toFixed(2), "--r": `${m.r}deg` } as React.CSSProperties} />
                 ))}
               </div>
-              <p className="mt-4 text-[16px] leading-[1.7] text-ink/75 max-w-[460px]">
-                Read reviews from our customers on Google, or leave one of your own after your visit or delivery.
-              </p>
-              <div className="mt-7 flex flex-wrap gap-3">
-                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full bg-navy text-cream px-6 py-3.5 text-[15px] font-semibold hover:bg-navy-deep transition-colors">
-                  Read reviews on Google
-                </a>
-                <a href={MAPS_URL} target="_blank" rel="noopener noreferrer" className="inline-flex items-center rounded-full border border-navy/25 text-navy-deep px-6 py-3.5 text-[15px] font-semibold hover:border-navy transition-colors">
-                  Leave a review
-                </a>
+              <div className="vows">
+                <h2 id="promise-title" className="d2">What a good thaan feels like</h2>
+                <p className="lead">Three principles we refuse to bend on. They&apos;re why the shop is still here {YEARS} years later.</p>
+                {PROMISES.map((v) => <div key={v.t} className="vow"><h3>{v.t}</h3><p>{v.d}</p></div>)}
               </div>
             </div>
-            <div className="lg:col-span-5 rounded-lg bg-navy-deep text-cream p-8 md:p-10">
-              <h2 className="display text-[32px] md:text-[38px] leading-[1.05]">
-                Follow <span className="display-italic text-gold-light">the shop</span>
-              </h2>
-              <p className="mt-3 text-[15px] leading-[1.7] text-cream/80">Fresh arrivals, offers and life at the counter.</p>
-              <ul className="mt-6 divide-y divide-cream/15 border-y border-cream/15">
-                <Social href={TIKTOK_URL} icon={<TikTokGlyph className="h-5 w-5" />} name="TikTok" handle={`@${TIKTOK_HANDLE}`} />
-                <Social href={INSTAGRAM_URL} icon={<InstagramGlyph className="h-5 w-5" />} name="Instagram" handle={`@${INSTAGRAM_HANDLE}`} />
-                <Social href={FACEBOOK_URL} icon={<FacebookGlyph className="h-5 w-5" />} name="Facebook" handle={`@${FACEBOOK_HANDLE}`} />
+          </div>
+        </section>
+
+        <section id="reviews" aria-labelledby="reviews-title" className="say night" data-day="0.93" data-clouds="0.15">
+          <div className="wrap">
+            <div>
+              <h2 id="reviews-title" className="d2">What our customers say</h2>
+              <p>Read reviews from our customers on Google, or leave one of your own after your visit or delivery.</p>
+              <div className="acts">
+                <a href={MAPS_URL} {...out} className="btn btn-google"><GoogleLogo className="h-5" />Read reviews</a>
+                <a href={MAPS_URL} {...out} className="btn">Leave a review</a>
+              </div>
+            </div>
+            <div>
+              <h2 className="d3">Follow the shop</h2>
+              <p>Fresh arrivals, offers and life at the counter.</p>
+              <ul>
+                <li><a href={TIKTOK_URL} {...out}><TikTokGlyph className="g" /><b>TikTok</b>@{TIKTOK_HANDLE}</a></li>
+                <li><a href={INSTAGRAM_URL} {...out}><InstagramGlyph className="g" /><b>Instagram</b>@{INSTAGRAM_HANDLE}</a></li>
+                <li><a href={FACEBOOK_URL} {...out}><FacebookGlyph className="g" /><b>Facebook</b>@{FACEBOOK_HANDLE}</a></li>
               </ul>
             </div>
           </div>
         </section>
 
-        {/* FAQ */}
-        <section id="faq" aria-labelledby="faq-title" className="pb-20 md:pb-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10 grid lg:grid-cols-12 gap-10">
-            <div className="lg:col-span-4">
-              <SectionHead
-                eyebrow="Good to Know"
-                id="faq-title"
-                title={<>Questions, <span className="display-italic text-gold-text">answered</span></>}
-                intro="Still unsure? Call or WhatsApp us. We are happy to help before you visit or order."
-              />
+        <section id="faq" aria-labelledby="faq-title" className="faq night" data-day="0.96" data-clouds="0.08">
+          <div className="wrap">
+            <div>
+              <h2 id="faq-title" className="d2">Questions, answered</h2>
+              <p>Still unsure? <a href={`tel:${PHONE_TEL}`}>Call</a> or <a href={WHATSAPP_URL} {...out}>WhatsApp us</a>. We are happy to help before you visit or order.</p>
             </div>
-            <div className="lg:col-span-8">
-              <FaqList faqs={FAQS} />
+            <div>
+              {/* Native <details>, so every answer is in the HTML for search engines. */}
+              {FAQS.map((f, i) => (
+                <details key={f.q} name="faq" open={i === 0}>
+                  <summary><h3>{f.q}</h3></summary>
+                  <p>{f.a}</p>
+                </details>
+              ))}
             </div>
           </div>
         </section>
 
-        {/* VISIT */}
-        <section id="visit" aria-labelledby="visit-title" className="pb-20 md:pb-28">
-          <div className="mx-auto max-w-[1240px] px-5 md:px-10">
-            <div className="grid lg:grid-cols-12 rounded-lg overflow-hidden bg-white border border-navy/10">
-              <div className="lg:col-span-7 relative min-h-[300px] sm:min-h-[400px] bg-navy">
-                <Image
-                  src={PHOTOS.shopfront.src}
-                  alt={PHOTOS.shopfront.alt}
-                  fill
-                  sizes="(min-width: 1240px) 720px, (min-width: 1024px) 58vw, 100vw"
-                  className="object-cover object-[center_45%]"
-                />
-              </div>
-              <div className="lg:col-span-5 p-8 md:p-12">
-                <p className="eyebrow text-gold-text flex items-center gap-3"><span className="diamond" aria-hidden />Visit the Shop</p>
-                <h2 id="visit-title" className="display mt-4 text-[40px] md:text-[52px] leading-[1.02] text-navy-deep">
-                  Come <span className="display-italic text-gold-text">feel</span> the cloth.
-                </h2>
-                <p className="mt-4 text-[16px] leading-[1.7] text-ink/75">
-                  Fabric belongs in the hand. Unroll a thaan, hold it to the light, and take a cup of tea.
-                </p>
-                <address className="not-italic mt-8 space-y-5 text-[15px] text-ink">
-                  <InfoRow icon={<PinGlyph className="h-4 w-4" />} label="Address">
-                    Shahzad Cloth House<br />
-                    {ADDRESS.street}, {ADDRESS.city}, {ADDRESS.region}
-                  </InfoRow>
-                  <InfoRow icon={<ClockGlyph className="h-4 w-4" />} label="Hours">
-                    {HOURS.map((h) => (
-                      <span key={h.days} className="block">
-                        {h.days}: <span className="text-ink/70">{h.time}</span>
-                      </span>
-                    ))}
-                  </InfoRow>
-                  <InfoRow icon={<PhoneGlyph className="h-4 w-4" />} label="Phone & WhatsApp">
-                    <a href={`tel:${PHONE_TEL}`} className="font-semibold hover:text-gold-text transition-colors">{PHONE_DISPLAY}</a>
-                  </InfoRow>
-                </address>
-                <a
-                  href={MAPS_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-8 inline-flex items-center gap-2 rounded-full bg-gold text-navy-night px-6 py-3.5 text-[15px] font-semibold hover:bg-gold-light transition-colors"
-                >
-                  <PinGlyph className="h-4 w-4" />
-                  Get directions on Google Maps
-                </a>
-              </div>
+        {/* Closing time */}
+        <section id="visit" aria-labelledby="visit-title" className="visit night" data-scene="visit" data-day="1" data-clouds="0.55">
+          <div className="wrap">
+            <div>
+              <h2 id="visit-title" className="d1">Come feel the cloth.</h2>
+              <p className="lead">Fabric belongs in the hand. Unroll a thaan, hold it to the light, and take a cup of tea.</p>
             </div>
+            <figure><Image src={PHOTOS.shopfront.src} alt={PHOTOS.shopfront.alt} fill sizes="(min-width: 1000px) 60vw, 100vw" /></figure>
+            <address>
+              <p><b>Shahzad Cloth House</b>{ADDRESS.street}, {ADDRESS.city}, {ADDRESS.region}</p>
+              <p><b>Open</b>{HOURS.map((h) => <span key={h.days}>{h.days}: {h.time}</span>)}</p>
+              <p><b>Phone and WhatsApp</b><a href={`tel:${PHONE_TEL}`}>{PHONE_DISPLAY}</a></p>
+              <a href={MAPS_URL} {...out} className="btn btn-main">Get directions on Google Maps</a>
+            </address>
           </div>
         </section>
       </main>
 
-      <SiteFooter />
+      <SkyFooter />
 
-      <JsonLd
-        data={pageJsonLd({
-          path: "/",
-          name: HOME_TITLE,
-          description: HOME_DESCRIPTION,
-          photo: "hero-shop",
-          crumbs: [],
-          faqs: FAQS,
-        })}
-      />
-    </>
-  );
-}
-
-/* ───────────── helpers ───────────── */
-
-function Trust({ icon, t, d }: { icon: React.ReactNode; t: string; d: string }) {
-  return (
-    <li className="flex items-start gap-3">
-      <span className="text-gold-text shrink-0 mt-0.5">{icon}</span>
-      <span>
-        <span className="block text-[14px] md:text-[15px] font-bold text-navy-deep">{t}</span>
-        <span className="block text-[13px] text-ink/70">{d}</span>
-      </span>
-    </li>
-  );
-}
-
-function Social({ href, icon, name, handle }: { href: string; icon: React.ReactNode; name: string; handle: string }) {
-  return (
-    <li>
-      <a href={href} target="_blank" rel="noopener noreferrer" className="group flex items-center gap-4 py-4 hover:text-gold-light transition-colors">
-        <span className="h-10 w-10 shrink-0 rounded-full border border-gold/50 text-gold-light grid place-items-center">{icon}</span>
-        <span className="flex-1 min-w-0">
-          <span className="block text-[15px] font-bold">{name}</span>
-          <span className="block text-[13px] text-cream/75 truncate">{handle}</span>
-        </span>
-        <Arrow />
-      </a>
-    </li>
+      <JsonLd data={pageJsonLd({ path: "/", name: HOME_TITLE, description: HOME_DESCRIPTION, photo: "hero-shop", crumbs: [], faqs: FAQS })} />
+    </div>
   );
 }
