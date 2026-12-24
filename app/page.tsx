@@ -266,7 +266,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="reviews" aria-labelledby="reviews-title" className="say night" data-day="0.93" data-clouds="0.15">
+        <section id="reviews" aria-labelledby="reviews-title" className="say night" data-day="0.93" data-clouds="0.1">
           <div className="wrap">
             <div>
               <h2 id="reviews-title" className="d2">What our customers say</h2>
@@ -288,7 +288,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="faq" aria-labelledby="faq-title" className="faq night" data-day="0.96" data-clouds="0.08">
+        <section id="faq" aria-labelledby="faq-title" className="faq night" data-day="0.96" data-clouds="0">
           <div className="wrap">
             <div>
               <h2 id="faq-title" className="d2">Questions, answered</h2>

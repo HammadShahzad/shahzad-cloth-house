@@ -199,7 +199,8 @@ export function startScene({ canvas, gl, atlas, bolt, onReady, onGiveUp }: Scene
     gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.disable(gl.DEPTH_TEST);
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, tex);
     gl.uniform1i(cloud.u.uTex, 0); gl.uniform1f(cloud.u.uAspect, aspect);
-    gl.uniform3fv(cloud.u.uLit, now.sun); gl.uniform3fv(cloud.u.uShade, now.shade); gl.uniform3fv(cloud.u.uHaze, now.mid);
+    const dim = 1 - 0.38 * now.night; // white text stays easy to read over the night clouds
+    gl.uniform3f(cloud.u.uLit, now.sun[0] * dim, now.sun[1] * dim, now.sun[2] * dim); gl.uniform3fv(cloud.u.uShade, now.shade); gl.uniform3fv(cloud.u.uHaze, now.mid);
     gl.uniform2f(cloud.u.uCl, clamp(now.x * 0.7 + 0.5), t);
     gl.bindBuffer(gl.ARRAY_BUFFER, cloudBuf);
     for (const [loc, size, off] of cloudAttr) gl.vertexAttribPointer(loc, size, gl.FLOAT, false, FLOATS * 4, (from * FLOATS + off) * 4);
@@ -247,7 +248,9 @@ export function startScene({ canvas, gl, atlas, bolt, onReady, onGiveUp }: Scene
     gl.uniform3fv(sky.u.uTop, now.top); gl.uniform3fv(sky.u.uMid, now.mid); gl.uniform3fv(sky.u.uLow, now.low); gl.uniform3fv(sky.u.uSunCol, now.sun);
     gl.uniform4f(sky.u.uSun, now.x * aspect, now.y, now.glow, now.night);
     gl.uniform4f(sky.u.uView, aspect, t, y / vh, 2 / canvas.height * 1.4);
-    gl.uniform4f(sky.u.uMoon, aspect * (wide ? 0.8 : 0.74), lerp(1.3, wide ? 0.66 : 0.8, ease(span(day, 0.8, 0.9))), span(day, 0.78, 0.88), wide ? 0.1 : 0.062);
+    // It climbs out of the frame after the velvet suit, so it never sits behind the questions.
+    const moonY = lerp(1.3, wide ? 0.66 : 0.8, ease(span(day, 0.8, 0.88))) + 0.75 * ease(span(day, 0.905, 0.93));
+    gl.uniform4f(sky.u.uMoon, aspect * (wide ? 0.84 : 0.74), moonY, span(day, 0.78, 0.88), wide ? 0.1 : 0.062);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
 
     /* light on the cloth */
