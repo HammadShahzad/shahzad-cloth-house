@@ -20,6 +20,7 @@ import {
   WhatsAppGlyph,
 } from "../components/ui";
 import { ADDRESS, FOUNDED, HOURS, MAPS_URL, YEARS, whatsappUrl } from "../site";
+import "../fonts";
 
 type Props = { params: Promise<{ category: string }> };
 

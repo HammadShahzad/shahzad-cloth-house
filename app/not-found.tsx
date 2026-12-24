@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CATEGORIES } from "./categories";
 import { SiteFooter, SiteHeader } from "./components/chrome";
 import { LinkButton, WhatsAppButton } from "./components/ui";
+import "./fonts-lazy";
 
 export const metadata: Metadata = {
   title: { absolute: "Page not found | Shahzad Cloth House" },

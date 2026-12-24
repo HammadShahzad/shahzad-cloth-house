@@ -1,4 +1,5 @@
 import { WA_URL } from "./constants";
+import "../fonts";
 import Parcel from "./sections/Parcel";
 import NameReveal from "./sections/NameReveal";
 import BoltRoll from "./sections/BoltRoll";

@@ -22,9 +22,9 @@
   --color-oxblood-deep: #0A1740;
   --color-gold-dark: #A37828;
 
-  --font-display: var(--font-cormorant), "Cormorant Garamond", ui-serif, Georgia, serif;
-  --font-body: var(--font-manrope), "Manrope", ui-sans-serif, system-ui, sans-serif;
-  --font-display-italic: var(--font-cormorant-italic), "Cormorant Garamond", ui-serif, Georgia, serif;
+  --font-display: "Cormorant Garamond", "Cormorant Garamond Fallback", ui-serif, Georgia, serif;
+  --font-body: "Manrope", "Manrope Fallback", ui-sans-serif, system-ui, sans-serif;
+  --font-display-italic: "Cormorant Garamond", "Cormorant Garamond Fallback", ui-serif, Georgia, serif;
   --font-urdu: var(--font-nastaliq), "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", serif;
 }
 
