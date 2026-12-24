@@ -83,6 +83,14 @@ export const CATEGORIES: Category[] = [
         q: "Can I see the latest ladies fabrics before visiting?",
         a: `Yes. Message us on WhatsApp at ${PHONE_DISPLAY} with the fabric, colour or occasion you have in mind and we will tell you what we have.`,
       },
+      {
+        q: "Which fabric is best for ladies suits in summer and in winter?",
+        a: "For summer, lawn and cotton are the coolest, and linen or wash & wear crease less. For winter, choose karandi, an embroidered winter suit or velvet. Raw silk, katan and jacquard are for Eid, dawats and weddings.",
+      },
+      {
+        q: "What is jacquard fabric?",
+        a: "Jacquard is fabric with the pattern woven into the cloth instead of printed on top. It can be made in cotton, silk or a blend, so the feel changes, but the design does not wash off. Banarsi jacquard and brocade are the dressy kind, kept for formal suits and dupattas.",
+      },
     ],
     related: ["lawn", "wedding-fabric", "gents-fabric"],
   },
@@ -141,6 +149,10 @@ export const CATEGORIES: Category[] = [
         q: "Can you cut a single suit length?",
         a: "Yes. There is no minimum, so we can cut one suit length or several for the family.",
       },
+      {
+        q: "Which fabric is best for a men's shalwar kameez in summer?",
+        a: "Cotton, latha and linen are the coolest because they breathe well. A light wash & wear is a little warmer but keeps its press all day, so it suits the office and travel.",
+      },
     ],
     related: ["winter-collection", "wedding-fabric", "ladies-fabric"],
   },
@@ -196,6 +208,14 @@ export const CATEGORIES: Category[] = [
         q: "Is there a minimum length for lawn?",
         a: "No. We cut lawn to whatever length you need.",
       },
+      {
+        q: "What is lawn fabric, and how is it different from cotton?",
+        a: "Lawn is a kind of cotton. It is woven from fine yarn, so it is lighter, softer and smoother than ordinary cotton. That makes it the usual choice for summer suits, while thicker cottons hold their shape better.",
+      },
+      {
+        q: "What is cambric, and how is it different from lawn?",
+        a: "Both are plain-weave cotton. Cambric is woven tighter and feels a little thicker and crisper, so it is often worn in spring and autumn or used for trousers. Lawn is lighter and more airy, so it is better for peak summer.",
+      },
     ],
     related: ["ladies-fabric", "wedding-fabric", "gents-fabric"],
   },
@@ -245,12 +265,24 @@ export const CATEGORIES: Category[] = [
         a: "Yes. Karandi and wool-blend winter suiting are in stock from autumn at our shop in Chowk Adda Pasrooriyan, Sialkot.",
       },
       {
-        q: "What is karandi?",
+        q: "What is karandi fabric?",
         a: "Karandi is a textured, medium-to-heavy weave that is warmer than summer cotton and drapes well, which is why it is a winter favourite for shalwar kameez.",
       },
       {
         q: "Can I check what winter stock you have before I visit?",
         a: `Yes. Message us on WhatsApp at ${PHONE_DISPLAY} and we will tell you what is on the shelves.`,
+      },
+      {
+        q: "Is karandi for summer or winter?",
+        a: "Karandi is mainly a winter fabric, worn from autumn to early spring. Heavier karandi suits December and January. Lighter karandi works for the weeks when the season is changing, but it is too warm for most people in peak summer.",
+      },
+      {
+        q: "Is karandi for men or for ladies?",
+        a: "Both. Men wear plain karandi as a winter shalwar kameez, and it works just as well for ladies winter suits.",
+      },
+      {
+        q: "What is the best fabric for a winter shalwar kameez?",
+        a: "For daily wear, karandi: it is warm, textured and holds its press. For formal days, a wool blend drapes better and looks smarter. For evening functions, embroidered velvet is the warmest and the dressiest.",
       },
     ],
     related: ["gents-fabric", "wedding-fabric", "ladies-fabric"],
@@ -310,6 +342,14 @@ export const CATEGORIES: Category[] = [
       {
         q: "Can the whole family shop for the wedding together?",
         a: `Yes. Families have been choosing their wedding fabric at our counter since ${FOUNDED}. We can help coordinate colours across every function.`,
+      },
+      {
+        q: "What should the groom wear for the mehndi?",
+        a: "A kurta or shalwar kameez in raw silk, boski or cotton, usually with a waistcoat, is the common choice. Mustard, green, off-white and soft gold are popular mehndi colours. Pick the shade next to the bride's outfit so the two match in photos.",
+      },
+      {
+        q: "Which fabric is best for the groom's barat outfit?",
+        a: "Jacquard and raw silk are the usual choices, and velvet or a wool blend adds warmth at a winter wedding. For a simple barat shalwar kameez, boski or plain raw silk with a rich waistcoat works well.",
       },
     ],
     related: ["ladies-fabric", "gents-fabric", "winter-collection"],
@@ -372,6 +412,18 @@ export const CATEGORIES: Category[] = [
         q: "Is there a minimum quantity?",
         a: "No. We can cut fabric for one uniform or for a whole school.",
       },
+      {
+        q: "Do you sell ready-made uniforms or only the fabric?",
+        a: "We sell the fabric, cut to length for your own tailor to stitch. Tell us the garment, the sizes and how many you need, and we will work out the metres with you.",
+      },
+      {
+        q: "Do you have fabric for hospital uniforms and scrubs?",
+        a: "Yes. We keep easy-wash fabric in the plain colours used for scrubs, coats and clinic staff uniforms. Send a photo of the uniform you need to match and tell us how many.",
+      },
+      {
+        q: "What is the price of uniform fabric?",
+        a: `It depends on the fabric, the colour and the quantity. Message us on WhatsApp at ${PHONE_DISPLAY} with the garment and how many uniforms you need, and we will quote for the full order.`,
+      },
     ],
     related: ["gents-fabric", "ladies-fabric", "winter-collection"],
   },
@@ -422,12 +474,28 @@ export const CATEGORIES: Category[] = [
         a: "Yes. We keep boski cloth at our shop in Chowk Adda Pasrooriyan, Sialkot, cut to any length for shalwar kameez and kurtas.",
       },
       {
-        q: "What is boski?",
-        a: "Boski is a smooth fabric with a soft natural sheen, traditionally in cream and golden shades. It has long been a favourite for men's shalwar kameez at Eid, Jumma and weddings.",
+        q: "What is boski fabric, and what is it made of?",
+        a: "Boski is a smooth fabric with a soft sheen, traditionally woven from silk in cream and golden shades. Much of the boski sold today is a blend or a man-made version, so ask what it is made of before you buy. Men wear it for Eid, Jumma and weddings.",
       },
       {
         q: "Can I see the boski shades before I order?",
         a: `Yes. Message us on WhatsApp at ${PHONE_DISPLAY} and we will send photos of the shades in stock today.`,
+      },
+      {
+        q: "What do 6 pound and 8 pound boski mean?",
+        a: "The pounds tell you how heavy the cloth is. 6 pound boski is lighter and cooler, so it suits summer. 8 pound boski is heavier and has more drape, so it suits winter.",
+      },
+      {
+        q: "What is double ghora (2 ghora) boski?",
+        a: "Double ghora, or 2 ghora, is a trade name that means double horse. Buyers use it for a well-known type of boski, but it is used loosely in the market, so also ask what the cloth is made of and how heavy it is.",
+      },
+      {
+        q: "How can I tell if boski is original?",
+        a: "Ask what it is made of and its weight in pounds. Good boski feels smooth and soft, falls in easy folds and has a quiet sheen. A hard, glassy shine usually means a man-made copy. If you are buying online, ask for a close-up photo in daylight.",
+      },
+      {
+        q: "What is the price of an original boski suit?",
+        a: `It depends on the weight, what the cloth is made of and how many metres you need, usually 4 to 4.5 for a gents suit. Message us on WhatsApp at ${PHONE_DISPLAY} for today's price and photos.`,
       },
     ],
     related: ["latha", "gents-fabric", "wedding-fabric"],
@@ -479,12 +547,20 @@ export const CATEGORIES: Category[] = [
         a: "Yes. We keep white latha at our shop in Chowk Adda Pasrooriyan, Sialkot, cut to any length for shalwar kameez and kurtas.",
       },
       {
-        q: "What is latha?",
+        q: "What is latha fabric?",
         a: "Latha is a smooth, tightly woven cotton, usually white. It is a favourite for men's shalwar kameez because it breathes in summer and takes starch well for a crisp look.",
       },
       {
         q: "Can I buy latha for the whole family?",
         a: `Yes. There is no minimum, so we can cut one suit length or matching lengths for the whole family. For larger orders, message us on WhatsApp at ${PHONE_DISPLAY} first.`,
+      },
+      {
+        q: "Which fabric is best for a white cotton shalwar kameez?",
+        a: "White latha is the classic choice. It is bright white, closely woven and takes starch well. If you want less ironing, choose white wash & wear instead.",
+      },
+      {
+        q: "How do I starch a latha suit at home?",
+        a: "Wash the suit first. Mix the starch in cool water, dip the damp suit so it is covered evenly, squeeze it gently and dry it in the shade. Iron it while it is still slightly damp for a crisp finish.",
       },
     ],
     related: ["boski", "gents-fabric", "uniform-fabric"],
@@ -542,6 +618,14 @@ export const CATEGORIES: Category[] = [
       {
         q: "Can I buy just a raw silk trouser or dupatta length?",
         a: "Yes. There is no minimum length, so you can buy a single piece, a shirt length or a full suit.",
+      },
+      {
+        q: "What is raw silk?",
+        a: "Raw silk is silk with a slightly rough, uneven texture and a soft sheen. It is firmer than smooth silk, so shirts and trousers hold their shape. The name is also used for viscose and blended versions, so ask what the fabric is made of if pure silk matters to you.",
+      },
+      {
+        q: "How do I wash raw silk at home?",
+        a: "Dry cleaning is safest, and always for embroidered pieces. For a plain suit, test a hidden corner first, then hand wash quickly in cold water with a mild detergent. Do not wring it. Dry it in the shade and iron on the reverse side at low heat.",
       },
     ],
     related: ["ladies-fabric", "wedding-fabric", "boski"],
