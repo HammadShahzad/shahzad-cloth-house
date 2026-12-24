@@ -43,7 +43,7 @@ const FAQS = [
     a: "Yes. Ask us on WhatsApp and we will send you photos of the fabric and help you choose the right length.",
   },
   {
-    q: "Can I buy fabric by the metre?",
+    q: "Can I buy loose fabric online by the metre?",
     a: "Yes. Every bolt is cut to the length you ask for, with no minimum, so you can order by the metre or by the suit.",
   },
   {

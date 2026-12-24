@@ -46,7 +46,7 @@ export const GUIDES: Guide[] = [
     photo: "thaan-2",
     og: "gents-fabric",
     published: "2026-11-03",
-    updated: "2026-12-22",
+    updated: "2026-12-25",
     shop: { label: "Gents suiting & wash and wear", href: "/gents-fabric" },
     alsoOn: ["/ladies-fabric", "/uniform-fabric"],
     sections: [
@@ -74,6 +74,17 @@ export const GUIDES: Guide[] = [
         paras: [
           "Many tailors in Pakistan still measure in gaz (yards). One gaz is about 0.91 metres, so 4.5 gaz is just over 4 metres. If your tailor gives you a length in gaz, send it to us as it is and we will cut to that.",
         ],
+        table: {
+          head: ["Gaz", "Metres"],
+          rows: [
+            ["1 gaz", "0.91 metres"],
+            ["2.5 gaz", "2.29 metres"],
+            ["4 gaz", "3.66 metres"],
+            ["4.5 gaz", "4.11 metres"],
+            ["5 gaz", "4.57 metres"],
+            ["10 gaz", "9.14 metres"],
+          ],
+        },
       },
       {
         h2: "What changes the length",
@@ -108,7 +119,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: "How many metres do I need for a gents shalwar kameez?",
-        a: "Usually 4 to 4.5 metres for an adult of average height. Taller customers and wide traditional shalwars can need a little more.",
+        a: "Usually 4 to 4.5 metres for an adult of average height. As a guide, take 4 metres in wash & wear or wool and 4.5 metres in cotton. Taller customers and wide traditional shalwars can need a little more.",
       },
       {
         q: "How many metres are in a ladies three-piece suit?",
@@ -130,6 +141,18 @@ export const GUIDES: Guide[] = [
         q: "Can you work out the length for me?",
         a: `Yes. Send your tailor's measurement or a photo of a suit that fits well on WhatsApp at ${PHONE_DISPLAY}, and we will tell you how much to buy.`,
       },
+      {
+        q: "How many metres are needed for a men's kurta?",
+        a: "About 2.25 to 2.5 metres for the kurta alone. Add about 2 metres if you want a matching shalwar.",
+      },
+      {
+        q: "1 gaz mein kitne meter hote hain?",
+        a: "1 gaz mein 0.91 meter hote hain, aur 1 meter mein lagbhag 1.09 gaz. Yani 4.5 gaz lagbhag 4.1 meter bante hain. (One gaz, or yard, is 0.91 metres.)",
+      },
+      {
+        q: "How much cloth is needed for a men's two-piece suit (pant coat)?",
+        a: "Usually about 3 to 3.5 metres of wide suiting for a coat and trousers, and a little more if you add a waistcoat. Large sizes and checks take more, so ask your tailor before you buy.",
+      },
     ],
   },
   {
@@ -142,7 +165,7 @@ export const GUIDES: Guide[] = [
     photo: "winter",
     og: "winter-collection",
     published: "2026-11-03",
-    updated: "2026-12-09",
+    updated: "2026-12-25",
     shop: { label: "Winter suiting & karandi", href: "/winter-collection" },
     sections: [
       {
@@ -219,6 +242,18 @@ export const GUIDES: Guide[] = [
         q: "Do you deliver winter fabric outside Sialkot?",
         a: `Yes. Message us on WhatsApp at ${PHONE_DISPLAY} with the fabric, colour and length, and we confirm the price and deliver anywhere in Pakistan.`,
       },
+      {
+        q: "What is the difference between khaddar and karandi?",
+        a: "Khaddar is a thick, plain cotton weave with a matte look. It is soft and breathable but creases easily. Karandi has a visible texture, more drape and holds its press better. Khaddar suits casual wear, and karandi looks neater for the office.",
+      },
+      {
+        q: "What is khaddar fabric?",
+        a: "Khaddar, also spelled khadar, is a thick cotton cloth with a slightly rough, homespun look. It is worn in autumn and winter, mostly for casual shalwar kameez and printed ladies suits, and it gets softer with every wash.",
+      },
+      {
+        q: "What is slub khaddar?",
+        a: "Slub khaddar is woven from yarn that is thicker in some places than others. This leaves small raised lines across the cloth and gives a natural, handmade look. It is cared for in the same way as plain khaddar.",
+      },
     ],
   },
   {
@@ -231,7 +266,7 @@ export const GUIDES: Guide[] = [
     photo: "wedding-hero",
     og: "wedding-fabric",
     published: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2026-12-25",
     shop: { label: "Bridal & groom fabric", href: "/wedding-fabric" },
     alsoOn: ["/ladies-fabric"],
     sections: [
@@ -302,6 +337,10 @@ export const GUIDES: Guide[] = [
         q: "Can you send wedding fabric to another city?",
         a: "Yes. We send photos on WhatsApp, confirm the price, and deliver wedding orders anywhere in Pakistan.",
       },
+      {
+        q: "What colours should guests wear to a mehndi?",
+        a: "Bright, warm colours: yellow, mustard, orange, green and pink are the traditional ones. Check if the family has chosen a theme, and leave the bride's exact shade to her.",
+      },
     ],
   },
   {
@@ -314,7 +353,7 @@ export const GUIDES: Guide[] = [
     photo: "wash-and-wear",
     og: "gents-fabric",
     published: "2026-11-03",
-    updated: "2026-12-09",
+    updated: "2026-12-25",
     shop: { label: "Gents suiting & wash and wear", href: "/gents-fabric" },
     sections: [
       {
@@ -376,7 +415,7 @@ export const GUIDES: Guide[] = [
         a: "Usually very little. Hang it up straight after washing and most creases drop out. A quick press on low heat gives it a sharp finish.",
       },
       {
-        q: "Is wash and wear for summer or winter?",
+        q: "Is wash and wear fabric for summer or winter?",
         a: "It is worn all year. In the hottest weeks cotton and linen breathe better, and in real cold karandi or khaddar is warmer.",
       },
       {
@@ -386,6 +425,10 @@ export const GUIDES: Guide[] = [
       {
         q: "Do you sell wash and wear outside Sialkot?",
         a: `Yes. Message us on WhatsApp at ${PHONE_DISPLAY} with the colour and length, and we confirm the price and deliver across Pakistan.`,
+      },
+      {
+        q: "What is wash and wear fabric?",
+        a: "It is a blended suiting, usually polyester mixed with cotton or viscose, that is finished to resist creases. You wash it, hang it up and wear it with little or no ironing.",
       },
     ],
   },
@@ -399,7 +442,7 @@ export const GUIDES: Guide[] = [
     photo: "uniform",
     og: "uniform-fabric",
     published: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2026-12-25",
     shop: { label: "Uniform fabric", href: "/uniform-fabric" },
     sections: [
       {
@@ -468,6 +511,14 @@ export const GUIDES: Guide[] = [
         q: "Do you deliver uniform fabric to other cities?",
         a: `Yes. Message us on WhatsApp at ${PHONE_DISPLAY} with the colour, garment and quantity, and we confirm the price and deliver across Pakistan.`,
       },
+      {
+        q: "What are the common colours for school uniforms?",
+        a: "White or sky blue for the shirt, with grey, navy, black or khaki for trousers and shalwar. Navy and maroon are common for blazers and sweaters. Dark lower pieces hide marks, and white shirts are the easiest to replace during the year.",
+      },
+      {
+        q: "Can I get check fabric for a school uniform?",
+        a: `Yes, we keep check fabric for uniforms. Send a daylight photo of the check on WhatsApp at ${PHONE_DISPLAY}, with the size of one square, and we will find the closest match. Checks need a little extra cloth so the lines meet at the seams.`,
+      },
     ],
   },
   {
@@ -480,7 +531,7 @@ export const GUIDES: Guide[] = [
     photo: "velvet-side",
     og: "wedding-fabric",
     published: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2026-12-25",
     shop: { label: "Bridal & groom fabric", href: "/wedding-fabric" },
     alsoOn: ["/winter-collection"],
     sections: [
@@ -547,12 +598,16 @@ export const GUIDES: Guide[] = [
         a: "A lighter trouser and dupatta in raw silk, katan or jacquard, so the outfit isn't too heavy or too warm to wear all evening.",
       },
       {
-        q: "How do I remove creases from velvet?",
-        a: "Steam it from the reverse side. Don't press an iron directly on the face, because it flattens the pile.",
+        q: "How do I iron velvet without damaging it?",
+        a: "Steam it from the reverse side, or hang it in a steamy bathroom, and the creases will drop out. Don't press an iron directly on the face, because it flattens the pile.",
       },
       {
         q: "Can you send velvet to another city?",
         a: `Yes. Message us on WhatsApp at ${PHONE_DISPLAY} for photos and prices, and we deliver across Pakistan.`,
+      },
+      {
+        q: "How do I wash a velvet suit?",
+        a: "Dry clean it if it is embroidered, or if it is silk or cotton velvet. If the label allows washing, hand wash plain velvet in cold water with a mild detergent, do not wring it, and hang it to dry in the shade.",
       },
     ],
   },
@@ -566,7 +621,7 @@ export const GUIDES: Guide[] = [
     photo: "lawn-spread",
     og: "order-online",
     published: "2026-11-03",
-    updated: "2026-11-03",
+    updated: "2026-12-25",
     shop: { label: "Order fabric online", href: "/order-online" },
     alsoOn: ["/lawn"],
     sections: [
@@ -640,6 +695,10 @@ export const GUIDES: Guide[] = [
       {
         q: "Will you send photos before I order?",
         a: `Yes. Message us on WhatsApp at ${PHONE_DISPLAY} and we will send photos from the shelf before you decide.`,
+      },
+      {
+        q: "How can I tell if silk is pure?",
+        a: "Rub it between your fingers: real silk warms up quickly and its shine changes softly with the light. The surest test is to have a loose thread burned by an adult, away from the cloth. Silk smells like burnt hair and leaves ash that crumbles, while polyester melts into a hard bead.",
       },
     ],
   },

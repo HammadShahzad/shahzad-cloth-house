@@ -8,7 +8,7 @@ export const TAGLINE_URDU = "ورائٹی کا اعلیٰ مرکز";
 
 export const FOUNDED = 1991;
 /** Date the page content last changed. Used for the sitemap's lastmod, so bump it when you edit copy. */
-export const CONTENT_UPDATED = "2026-12-22";
+export const CONTENT_UPDATED = "2026-12-25";
 export const YEARS = new Date().getFullYear() - FOUNDED;
 export const PROPRIETOR = "Shahzad Ahmad";
 
@@ -60,6 +60,10 @@ export const FAQS = [
   {
     q: "What kind of fabric do you sell?",
     a: "Unstitched fabric for ladies and gents: lawn, wash & wear, cotton and linen, latha and boski, raw silk, katan and jacquard, bridal and groom fabric, winter suiting such as karandi and wool blends, and uniform fabric.",
+  },
+  {
+    q: "Do you sell stitched or ready-made clothes?",
+    a: "We are a fabric shop, so we sell unstitched cloth cut to length for your own tailor to stitch. If you know the outfit you want, tell us and we will help you choose the fabric and the metres.",
   },
   {
     q: "Is there a minimum length I have to buy?",
