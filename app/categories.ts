@@ -282,7 +282,15 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: "What is the best fabric for a winter shalwar kameez?",
-        a: "For daily wear, karandi: it is warm, textured and holds its press. For formal days, a wool blend drapes better and looks smarter. For evening functions, embroidered velvet is the warmest and the dressiest.",
+        a: "For daily wear, karandi: it is warm, textured and holds its press. For formal days, wool or a wool blend drapes better and looks smarter. For evening functions, embroidered velvet is the warmest and the dressiest.",
+      },
+      {
+        q: "Do you have wool fabric for a men's shalwar kameez?",
+        a: "Yes. We keep smooth wool suiting in dark formal shades, soft brushed wool for daily winter wear, and slub wool with a light texture in softer colours like cream, sky blue and sage green. Ask us on WhatsApp for photos of the colours in stock.",
+      },
+      {
+        q: "Is wool good for a shalwar kameez?",
+        a: "Yes. Wool suiting is warm without being bulky, drapes well and holds a crease, so it suits the office, weddings and cold evenings. For long hours outdoors in real cold, wear a warm layer over it.",
       },
     ],
     related: ["gents-fabric", "wedding-fabric", "ladies-fabric"],
@@ -345,11 +353,23 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: "What should the groom wear for the mehndi?",
-        a: "A kurta or shalwar kameez in raw silk, boski or cotton, usually with a waistcoat, is the common choice. Mustard, green, off-white and soft gold are popular mehndi colours. Pick the shade next to the bride's outfit so the two match in photos.",
+        a: "A kurta or shalwar kameez, usually with a waistcoat. Choose cotton or wash & wear for a relaxed mehndi, and raw silk or boski for a formal one. Mustard, yellow, cream and green are popular mehndi colours. Pick the shade next to the bride's outfit so the two match in photos.",
       },
       {
         q: "Which fabric is best for the groom's barat outfit?",
         a: "Jacquard and raw silk are the usual choices, and velvet or a wool blend adds warmth at a winter wedding. For a simple barat shalwar kameez, boski or plain raw silk with a rich waistcoat works well.",
+      },
+      {
+        q: "What should the groom wear for the nikah?",
+        a: "White, off-white or cream is the classic choice. Pick cotton or latha for a simple daytime nikah, and boski or raw silk for an evening one, stitched as a shalwar kameez with a waistcoat if you like.",
+      },
+      {
+        q: "What should the groom wear for the walima?",
+        a: "A shalwar kameez in a deep colour such as navy, charcoal or plum, with a contrasting waistcoat. Wool suiting or jacquard works well in winter, and raw silk or a heavier wash & wear in warmer months. Some grooms choose a suit or a short sherwani instead.",
+      },
+      {
+        q: "How much fabric is needed for a groom's sherwani?",
+        a: "Usually about 5.5 to 6 metres, plus the lining. Height, length and matching a pattern can add more, so ask your tailor before you buy, and give a sherwani tailor three to four weeks.",
       },
     ],
     related: ["ladies-fabric", "gents-fabric", "winter-collection"],

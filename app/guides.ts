@@ -119,7 +119,7 @@ export const GUIDES: Guide[] = [
     faqs: [
       {
         q: "How many metres do I need for a gents shalwar kameez?",
-        a: "Usually 4 to 4.5 metres for an adult of average height. Taller customers and wide traditional shalwars can need a little more.",
+        a: "Usually 4 to 4.5 metres for an adult of average height. As a guide, take 4 metres in wash & wear or wool and 4.5 metres in cotton. Taller customers and wide traditional shalwars can need a little more.",
       },
       {
         q: "How many metres are in a ladies three-piece suit?",
