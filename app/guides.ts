@@ -517,7 +517,7 @@ export const GUIDES: Guide[] = [
       },
       {
         q: "Can I get check fabric for a school uniform?",
-        a: `Send a daylight photo of the check on WhatsApp at ${PHONE_DISPLAY}, with the size of one square, and we will tell you what we can match. Checks need a little extra cloth so the lines meet at the seams.`,
+        a: `Yes, we keep check fabric for uniforms. Send a daylight photo of the check on WhatsApp at ${PHONE_DISPLAY}, with the size of one square, and we will find the closest match. Checks need a little extra cloth so the lines meet at the seams.`,
       },
     ],
   },

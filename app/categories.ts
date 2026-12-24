@@ -390,11 +390,12 @@ export const CATEGORIES: Category[] = [
     gallery: ["suiting-wall", "wash-and-wear", "cotton-linen", "order-online"],
     season: "Bulk Orders",
     about: [
-      "We cut uniform fabric for schools, offices, hospitals and security staff, by the suit or in bulk. We keep plain suiting, shirting and wash & wear in the colours uniforms use most, including white, grey, navy, black and khaki.",
+      "We cut uniform fabric for schools, offices, hospitals and security staff, by the suit or in bulk. We keep plain suiting, shirting and wash & wear in the colours uniforms use most, including white, blue, grey, navy, black and khaki, along with the checks and stripes used for government uniforms.",
       "Send a photo of the current uniform and tell us how many you need, and we will match the colour and work out the metres on WhatsApp. We deliver bulk orders across Pakistan. Need fabric for staff shalwar kameez? See [gents wash & wear](/gents-fabric).",
     ],
     fabrics: [
       { name: "School Uniforms", note: "Shirting, trouser and shalwar kameez fabric in your school's colours, for one child or a whole class." },
+      { name: "Government Uniforms", note: "White, blue, check and striped fabric for government uniforms." },
       { name: "Office & Staff Uniforms", note: "Wash & wear and suiting that keep their press through a working day." },
       { name: "Hospital & Clinic Wear", note: "Easy-wash fabric in the plain colours used for scrubs, coats and staff uniforms." },
       { name: "Security & Driver Uniforms", note: "Khaki, grey and navy fabric for guards, drivers and support staff." },
@@ -418,7 +419,7 @@ export const CATEGORIES: Category[] = [
     faqs: [
       {
         q: "Is Shahzad Cloth House a uniform shop in Sialkot?",
-        a: "Yes. We sell uniform fabric from our shop at Chowk Adda Pasrooriyan, Sialkot: plain suiting, shirting and wash & wear in white, grey, navy, black and khaki for school, office, hospital and staff uniforms, cut to length for your tailor.",
+        a: "Yes. We sell uniform fabric from our shop at Chowk Adda Pasrooriyan, Sialkot: plain suiting, shirting and wash & wear in white, blue, grey, navy, black and khaki, plus checks and stripes, for school, government, office, hospital and staff uniforms, cut to length for your tailor.",
       },
       {
         q: "Do you take bulk uniform fabric orders?",
@@ -444,6 +445,14 @@ export const CATEGORIES: Category[] = [
         q: "What is the price of uniform fabric?",
         a: `It depends on the fabric, the colour and the quantity. Message us on WhatsApp at ${PHONE_DISPLAY} with the garment and how many uniforms you need, and we will quote for the full order.`,
       },
+      {
+        q: "Do you have fabric for government uniforms?",
+        a: "Yes. We keep the fabrics government uniforms use, including white, blue, checks and stripes. Send a photo of the uniform on WhatsApp and we will show you the matching cloth.",
+      },
+      {
+        q: "Do you sell check and striped fabric for uniforms?",
+        a: "Yes, both, by the suit or in bulk. Send a daylight photo that shows the size of the check or the width of the stripe, and tell us how many uniforms you need.",
+      },
     ],
     related: ["gents-fabric", "ladies-fabric", "winter-collection"],
   },
@@ -465,7 +474,7 @@ export const CATEGORIES: Category[] = [
     season: "Eid · Weddings",
     about: [
       "Boski is the fabric many families still choose for Eid, Jumma and weddings. It has a smooth hand and a quiet sheen, and it is best known in cream, off-white and golden tones. Men wear it as a shalwar kameez or a kurta, often with a waistcoat for a dawat or the mehndi.",
-      "We keep boski at our shop in Chowk Adda Pasrooriyan, Sialkot, and cut it to the length you need. Message us on WhatsApp for photos of the shades in stock and the price, and we deliver anywhere in Pakistan. For everyday suits see [gents wash & wear](/gents-fabric), and for crisp white cotton see [latha](/latha).",
+      "We keep boski at our shop in Chowk Adda Pasrooriyan, Sialkot, and cut it to the length you need. Our boski is the heavier 8 pound cloth, at Rs 9,000 for one gents suit. Message us on WhatsApp for photos of the shades in stock, and we deliver anywhere in Pakistan. For everyday suits see [gents wash & wear](/gents-fabric), and for crisp white cotton see [latha](/latha).",
     ],
     fabrics: [
       { name: "Cream & Off-White Boski", note: "The classic shades for Eid and Jumma, with a soft natural sheen." },
@@ -503,7 +512,7 @@ export const CATEGORIES: Category[] = [
       },
       {
         q: "What do 6 pound and 8 pound boski mean?",
-        a: "The pounds tell you how heavy the cloth is. 6 pound boski is lighter and cooler, so it suits summer. 8 pound boski is heavier and has more drape, so it suits winter.",
+        a: "The pounds tell you how heavy the cloth is. 6 pound boski is lighter and cooler, so it suits summer. 8 pound boski is heavier and has more drape, so it suits winter. We keep 8 pound only, because it is the better cloth for a suit.",
       },
       {
         q: "What is double ghora (2 ghora) boski?",
@@ -514,8 +523,8 @@ export const CATEGORIES: Category[] = [
         a: "Ask what it is made of and its weight in pounds. Good boski feels smooth and soft, falls in easy folds and has a quiet sheen. A hard, glassy shine usually means a man-made copy. If you are buying online, ask for a close-up photo in daylight.",
       },
       {
-        q: "What is the price of an original boski suit?",
-        a: `It depends on the weight, what the cloth is made of and how many metres you need, usually 4 to 4.5 for a gents suit. Message us on WhatsApp at ${PHONE_DISPLAY} for today's price and photos.`,
+        q: "What is the price of an 8 pound boski suit?",
+        a: `Our 8 pound boski is Rs 9,000 for one gents suit. Message us on WhatsApp at ${PHONE_DISPLAY} for photos of the shades in stock and the delivery cost to your city.`,
       },
     ],
     related: ["latha", "gents-fabric", "wedding-fabric"],
